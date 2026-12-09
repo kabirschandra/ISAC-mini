@@ -12,8 +12,9 @@ namespace token {
 
         // Keywords
         kwDEC,
-        kwSET,
+        kwGOTO,
         kwIF,
+        kwEND,
         kwLABEL,
 
         // Symbols
@@ -45,8 +46,9 @@ namespace token {
 
         // Keywords
         "DEC",
-        "SET",
+        "GOTO",
         "IF",
+        "END",
         "LABEL"
 
         // Symbols

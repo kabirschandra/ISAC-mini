@@ -14,21 +14,35 @@ namespace parser {
     class Parser {
 
         static bool parse_kw_dec(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+            //DEC X = 10 + ...
 
             return true;
         }
 
         static bool parse_kw_if(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+            //IF X == Y ... END
+
+
+            return true;
+        }
+
+
+        static bool parse_kw_end(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+            //END
 
             return true;
         }
 
         static bool parse_kw_label(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+            //LABEL X
+
 
             return true;
         }
 
-        static bool parse_kw_set(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+        static bool parse_kw_goto(std::vector<token::Token> &tokenStream, std::string &fileNameOut) {
+            //GOTO X = ...
+
 
             return true;
         }
@@ -57,6 +71,15 @@ namespace parser {
                         }
 
                         break;
+
+                    } case token::TOKEN_IDENTIFIER::kwEND: {
+
+                        if(!parse_kw_end(tokenStream, fileNameOut)) {
+                            return false;
+                        }
+
+                        break;
+
                     } case token::TOKEN_IDENTIFIER::kwLABEL: {
 
                         if(!parse_kw_label(tokenStream, fileNameOut)) {
@@ -64,9 +87,9 @@ namespace parser {
                         }
 
                         break;
-                    } case token::TOKEN_IDENTIFIER::kwSET: {
+                    } case token::TOKEN_IDENTIFIER::kwGOTO: {
 
-                        if(!parse_kw_set(tokenStream, fileNameOut)) {
+                        if(!parse_kw_goto(tokenStream, fileNameOut)) {
                             return false;
                         }
 
