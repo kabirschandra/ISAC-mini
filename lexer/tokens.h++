@@ -14,11 +14,7 @@ namespace token {
         kwDEC,
         kwSET,
         kwIF,
-        kwELIF,
-        kwELSE,
-        kwWHILE,
-        kwFUN,
-        kwRET,
+        kwLABEL,
 
         // Symbols
         sPlus,
@@ -51,11 +47,7 @@ namespace token {
         "DEC",
         "SET",
         "IF",
-        "ELIF",
-        "ELSE",
-        "WHILE",
-        "FUN",
-        "RET",
+        "LABEL"
 
         // Symbols
         "+",

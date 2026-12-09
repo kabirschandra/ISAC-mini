@@ -100,6 +100,8 @@ namespace tokeniser {
                 }
             }
 
+            this->tokens.emplace_back(token::TOKEN_IDENTIFIER::NONE, "");
+
         }   
 
         const std::vector<token::Token> &get_tokens(void) {
