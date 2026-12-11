@@ -11,17 +11,17 @@ namespace parser {
 
     std::stack<std::string> jumpReturnAddress;
     size_t jReturnIdx = 0;
-    size_t i = 0;
+    size_t idx = 0;
 
     class Parser {
         private:
         static bool expect(const std::vector<token::Token> &tokenStream, const token::TOKEN_IDENTIFIER expected) {
 
-            if(tokenStream[i].get_token_identifier() == expected) {
+            if(tokenStream[idx].get_token_identifier() == expected) {
                 return true;
             } else {
                 throw std::invalid_argument("Expected: " + token::Token::decode_token_identifier(expected) +  
-                " but found " + token::Token::decode_token_identifier(tokenStream[i].get_token_identifier()));
+                " but found " + token::Token::decode_token_identifier(tokenStream[idx].get_token_identifier()));
                 return false;
             }
 
@@ -30,13 +30,13 @@ namespace parser {
 
         static bool expect(const std::vector<token::Token> &tokenStream, const std::vector<token::TOKEN_IDENTIFIER> &expected) {
 
-            auto it = std::find(expected.begin(), expected.end(), tokenStream[i].get_token_identifier());
+            auto it = std::find(expected.begin(), expected.end(), tokenStream[idx].get_token_identifier());
             if(it != expected.end()) {
                 return true;
 
             } else {
                 throw std::invalid_argument("Expected" + token::Token::decode_token_identifier(expected.front()) +  
-                " but found " + token::Token::decode_token_identifier(tokenStream[i].get_token_identifier()));
+                " but found " + token::Token::decode_token_identifier(tokenStream[idx].get_token_identifier()));
                 return false;
             }
 
@@ -46,19 +46,23 @@ namespace parser {
         static bool parse_kw_dec(std::vector<token::Token> &tokenStream) {
             //DEC X = 10 + ...
             expect(tokenStream, token::TOKEN_IDENTIFIER::IDENTIFIER);
-            symboltable::SymbolTable::register_identifier(tokenStream[i].get_token_literal());
-            i++;
+            const std::string &identifier = tokenStream[idx].get_string();
+            symboltable::SymbolTable::register_identifier(tokenStream[idx].get_string());
+            idx++;
             expect(tokenStream, token::TOKEN_IDENTIFIER::sEquals);
-            i++;
+            idx++;
 
-            token::Token &token = tokenStream[i];
-            token::TOKEN_IDENTIFIER operation;
-            bool expectSymbol = true;
-            bool loadArg1 = true;
-            size_t arg1R;
-            size_t arg2R;
-            while(true) {
+            register_allocator::RegisterAllocator::free_register(0);
 
+            token::TOKEN_IDENTIFIER operation = token::TOKEN_IDENTIFIER::sPlus;
+            bool expectSymbol = false;
+            size_t arg1R = 0;
+            size_t arg2R = 1;
+            std::string instruction;
+            instruction = architecture::instruction_generator::imm(0, "0");
+            std::cout << instruction; //Optimiser will clean this up eventually
+            while(idx < tokenStream.size()) {
+                token::Token &token = tokenStream[idx];
                 if(expectSymbol) {
 
                     switch(token.get_token_identifier()) {
@@ -79,50 +83,39 @@ namespace parser {
 
                     switch(token.get_token_identifier()) {
                         case token::TOKEN_IDENTIFIER::IDENTIFIER: {
-                            
-                            if(loadArg1) {
-                                arg1R = register_allocator::RegisterAllocator::load(token.get_token_literal());
-                                loadArg1 = false;
-
-                            } else {
-                                arg2R = register_allocator::RegisterAllocator::load(token.get_token_literal());
-                            }
+                            symboltable::SymbolTable::search_for(token.get_string());
+                            arg2R = register_allocator::RegisterAllocator::load(token.get_string());
 
                             break;
 
                         } case token::TOKEN_IDENTIFIER::litINT: {
-
-                            if(loadArg1) {
-                                architecture::instruction_generator::imm(arg1R, token.get_token_literal());
-                                loadArg1 = false;
-
-                            } else {
-                                architecture::instruction_generator::imm(arg2R, token.get_token_literal());
-                            }
-
+                            register_allocator::RegisterAllocator::free_register(arg2R);
+                            instruction = architecture::instruction_generator::imm(arg2R, token.get_string());
+                            std::cout << instruction;
+                            break;
                         } default: {
                             throw std::invalid_argument("Expect identifier\n");
                             return false;
                         }
                     }
 
-                    if(!loadArg1) {
+                    if(operation != token::TOKEN_IDENTIFIER::NONE) {
 
                         switch(operation) {
                             case token::TOKEN_IDENTIFIER::sPlus: {
-                                architecture::instruction_generator::add(arg1R, arg1R, arg1R);
+                                instruction = architecture::instruction_generator::add(arg1R, arg1R, arg2R);
 
                                 break;
                             } case token::TOKEN_IDENTIFIER::sMinus: {
-                                architecture::instruction_generator::sub(arg1R, arg1R, arg1R);
+                                instruction = architecture::instruction_generator::sub(arg1R, arg1R, arg2R);
 
                                 break;
                             } case token::TOKEN_IDENTIFIER::sMultiply: {
-                                architecture::instruction_generator::mul(arg1R, arg1R, arg1R);
+                                instruction = architecture::instruction_generator::mul(arg1R, arg1R, arg2R);
 
                                 break;
                             } case token::TOKEN_IDENTIFIER::sDivide: {
-                                architecture::instruction_generator::div(arg1R, arg1R, arg1R);
+                                instruction = architecture::instruction_generator::div(arg1R, arg1R, arg2R);
 
                                 break;
 
@@ -131,14 +124,17 @@ namespace parser {
                                 return false;
                             }
                         }
+                        std::cout << instruction;
                     }
                     
                 }
 
                 expectSymbol = !expectSymbol;
-                i++;
+                idx++;
             }
             exit:
+                register_allocator::RegisterAllocator::tie_to_register(identifier, 0);
+                return true;
 
 
             return true;
@@ -146,46 +142,43 @@ namespace parser {
 
         static bool parse_kw_if(std::vector<token::Token> &tokenStream) {
             //IF X == Y ... END
-            expect(tokenStream, token::TOKEN_IDENTIFIER::kwIF);
-            i++;
 
             expect(tokenStream, token::TOKEN_IDENTIFIER::IDENTIFIER);
-            symboltable::SymbolTable::search_for(tokenStream[i].get_token_literal());
-            size_t arg1 = i;
-            i++;
+            symboltable::SymbolTable::search_for(tokenStream[idx].get_string());
+            size_t arg1 = idx;
+            idx++;
 
 
             expect(tokenStream, {token::TOKEN_IDENTIFIER::sEqualTo, token::TOKEN_IDENTIFIER::sGreaterThan});
-            symboltable::SymbolTable::search_for(tokenStream[i].get_token_literal());
-            size_t comparator = i;
-            i++;
+            size_t comparator = idx;
+            idx++;
 
 
             expect(tokenStream, token::TOKEN_IDENTIFIER::IDENTIFIER);
-            symboltable::SymbolTable::search_for(tokenStream[i].get_token_literal());
-            size_t arg2 = i;
-            i++;
+            symboltable::SymbolTable::search_for(tokenStream[idx].get_string());
+            size_t arg2 = idx;
+            idx++;
 
             std::string str = "if_" + std::to_string(jReturnIdx);
             jumpReturnAddress.push(str);
 
             std::string instruction;
             size_t arg1R = register_allocator::RegisterAllocator::load(
-                tokenStream[arg1].get_token_literal()
+                tokenStream[arg1].get_string(), SIZE_MAX
             );
 
             size_t arg2R = register_allocator::RegisterAllocator::load(
-                tokenStream[arg2].get_token_literal()
+                tokenStream[arg2].get_string(), arg1R
             );
-
+            register_allocator::RegisterAllocator::flush_registers();
             switch(tokenStream[comparator].get_token_identifier()) {
                 case token::sEqualTo: {
-                    std::string label = "if" + std::to_string(jReturnIdx);
+                    std::string label = "if_" + std::to_string(jReturnIdx);
                     instruction = architecture::instruction_generator::equal_to(arg1R, arg2R, label);
                     std::cout << instruction;
                     break;
                 } case token::sGreaterThan: {
-                    std::string label = "if" + std::to_string(jReturnIdx);
+                    std::string label = "if_" + std::to_string(jReturnIdx);
                     instruction = architecture::instruction_generator::greater_than(arg1R, arg2R, label);
                     std::cout << instruction;
                     break;
@@ -193,7 +186,7 @@ namespace parser {
                     throw std::invalid_argument("Invalid comparator\n");
                 }
             }
-
+            jReturnIdx++;
             return true;
         }
 
@@ -204,6 +197,7 @@ namespace parser {
             if(jumpReturnAddress.size() == 0) {
                 throw std::invalid_argument("Expect jump before end\n");
             }
+            register_allocator::RegisterAllocator::flush_registers();
             std::string instruction = architecture::instruction_generator::label(jumpReturnAddress.top());
             jumpReturnAddress.pop();
             std::cout << instruction;
@@ -213,9 +207,10 @@ namespace parser {
 
         static bool parse_kw_label(std::vector<token::Token> &tokenStream) {
             //LABEL X
-            std::string instruction = architecture::instruction_generator::label(tokenStream[i].get_token_literal());
-            symboltable::SymbolTable::register_identifier(tokenStream[i].get_token_literal());
-            i++;
+            register_allocator::RegisterAllocator::flush_registers();            
+            std::string instruction = architecture::instruction_generator::label("_" + tokenStream[idx].get_string());
+            symboltable::SymbolTable::register_identifier(tokenStream[idx].get_string());
+            idx++;
 
             std::cout << instruction;
 
@@ -224,8 +219,9 @@ namespace parser {
 
         static bool parse_kw_goto(std::vector<token::Token> &tokenStream) {
             //GOTO X = ...
-            std::string instruction = architecture::instruction_generator::go_to("_" + tokenStream[i].get_token_literal());
-            i++;
+            register_allocator::RegisterAllocator::flush_registers();            
+            std::string instruction = architecture::instruction_generator::go_to("_" + tokenStream[idx].get_string());
+            idx++;
 
             std::cout << instruction;
 
@@ -235,12 +231,14 @@ namespace parser {
         public:
         static bool parse(std::vector<token::Token> &tokenStream) {
 
-            token::Token &current = tokenStream.front();
-            size_t i = 0;
-            while(current.get_token_identifier() != token::TOKEN_IDENTIFIER::NONE) {
+            while(idx < tokenStream.size()) {
+                const token::Token &current = tokenStream[idx];
 
-                current = tokenStream[i];
-                i++;
+                if(current.get_token_identifier() == token::TOKEN_IDENTIFIER::END_OF_FILE) {
+                    break;
+                }
+
+                idx++;
                 switch(current.get_token_identifier()) {
                     case token::TOKEN_IDENTIFIER::kwDEC: {
 
@@ -281,7 +279,7 @@ namespace parser {
                         break;
                     } default: {
 
-                        std::cout << "Parser expected expression\n";
+                        std::cout << "Parser expected expression, got: " << token::Token::decode_token_identifier(current.get_token_identifier()) + "\n";
                         return false;
                         break;
                     }
@@ -289,7 +287,7 @@ namespace parser {
                 }
 
             }
-
+            register_allocator::RegisterAllocator::flush_registers();
             return true;
         }
 

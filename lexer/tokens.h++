@@ -3,12 +3,11 @@
 #include <string>
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 namespace token {
-
     enum TOKEN_IDENTIFIER : int {
-        INVALID = -1,
-        NONE,
+        NONE = 0,
 
         // Keywords
         kwDEC,
@@ -31,13 +30,11 @@ namespace token {
 
         // Other
         IDENTIFIER,
-        END_OF_FILE
+        END_OF_FILE,
+        INVALID
     };
 
-
-
     const std::vector<std::string> TOKEN_LITERAL {
-
         "NONE",
 
         // Keywords
@@ -45,7 +42,7 @@ namespace token {
         "GOTO",
         "IF",
         "END",
-        "LABEL"
+        "LABEL",
 
         // Symbols
         "+",
@@ -62,10 +59,8 @@ namespace token {
         // Other
         "IDENTIFIER",
         "END_OF_FILE",
-
-        "INVALID",
+        "INVALID"
     };
-
 
     class Token {
         private:

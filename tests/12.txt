@@ -1,0 +1,22 @@
+DEC A = 10
+DEC B = 20
+DEC C = 30
+DEC D = 40
+DEC E = 50
+DEC F = 60
+DEC G = 70
+DEC H = 80
+
+DEC SUM = A + B + C + D + E + F + G + H
+DEC TARGET = 360
+
+IF SUM == TARGET
+    DEC RESULT = SUM * 2
+    GOTO FINISH
+END
+
+DEC FAILURE = 1
+
+LABEL FINISH
+
+DEC CHECK = A + H

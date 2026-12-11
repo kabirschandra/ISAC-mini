@@ -1,0 +1,9 @@
+DEC A = 10
+
+GOTO SKIP
+
+DEC B = 100
+
+LABEL SKIP
+
+DEC C = A + 5

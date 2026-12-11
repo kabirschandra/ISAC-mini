@@ -100,7 +100,7 @@ namespace tokeniser {
                 }
             }
 
-            this->tokens.emplace_back(token::TOKEN_IDENTIFIER::NONE, "");
+            this->tokens.emplace_back(token::TOKEN_IDENTIFIER::END_OF_FILE, "");
 
         }   
 

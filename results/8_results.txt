@@ -1,0 +1,53 @@
+imm R0 C0
+imm R1 C10
+add R0 R0 R1
+sav A0 R0
+imm R0 C0
+imm R1 C10
+add R0 R0 R1
+sav A4 R0
+imm R0 C0
+imm R1 C20
+add R0 R0 R1
+ldr R1 A0
+ldr R2 A4
+sav A8 R0
+sav A0 R1
+sav A4 R2
+eqa R1 R2 if_0
+imm R0 C0
+imm R1 C100
+add R0 R0 R1
+sav A12 R0
+label if_0
+ldr R0 A0
+ldr R1 A8
+sav A0 R0
+sav A8 R1
+eqa R0 R1 if_1
+imm R0 C0
+imm R1 C200
+add R0 R0 R1
+sav A16 R0
+label if_1
+ldr R0 A4
+ldr R1 A0
+sav A4 R0
+sav A0 R1
+eqa R0 R1 if_2
+imm R0 C0
+imm R1 C300
+add R0 R0 R1
+sav A20 R0
+label if_2
+imm R0 C0
+ldr R1 A0
+add R0 R0 R1
+ldr R2 A4
+add R0 R0 R2
+ldr R3 A8
+add R0 R0 R3
+sav A24 R0
+sav A0 R1
+sav A4 R2
+sav A8 R3

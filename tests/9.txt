@@ -1,0 +1,18 @@
+DEC A = 10
+DEC B = 10
+DEC C = 20
+
+IF A == B
+    DEC D = 100
+
+    IF A == C
+        DEC E = 200
+    END
+
+    IF A == B
+        DEC F = 300
+    END
+
+END
+
+DEC G = A + B + C

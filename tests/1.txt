@@ -1,0 +1,3 @@
+DEC X = 10
+DEC Y = 20
+DEC Z = 30

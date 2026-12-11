@@ -1,0 +1,4 @@
+DEC A = 10 + 5
+DEC B = 20 - 8
+DEC C = 6 * 7
+DEC D = 100 / 4

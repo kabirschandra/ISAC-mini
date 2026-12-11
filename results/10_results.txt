@@ -1,0 +1,17 @@
+imm R0 C0
+imm R1 C10
+add R0 R0 R1
+sav A0 R0
+goto _SKIP
+imm R0 C0
+imm R1 C100
+add R0 R0 R1
+sav A4 R0
+label _SKIP
+imm R0 C0
+ldr R1 A0
+add R0 R0 R1
+sav A0 R1
+imm R1 C5
+add R0 R0 R1
+sav A12 R0

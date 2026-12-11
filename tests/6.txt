@@ -1,0 +1,8 @@
+DEC X = 10
+DEC Y = 10
+
+IF X == Y
+    DEC Z = 100
+END
+
+DEC W = X + Y

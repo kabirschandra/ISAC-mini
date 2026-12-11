@@ -1,0 +1,24 @@
+imm R0 C0
+imm R1 C10
+add R0 R0 R1
+imm R1 C5
+add R0 R0 R1
+sav A0 R0
+imm R0 C0
+imm R1 C20
+add R0 R0 R1
+imm R1 C8
+sub R0 R0 R1
+sav A4 R0
+imm R0 C0
+imm R1 C6
+add R0 R0 R1
+imm R1 C7
+mul R0 R0 R1
+sav A8 R0
+imm R0 C0
+imm R1 C100
+add R0 R0 R1
+imm R1 C4
+div R0 R0 R1
+sav A12 R0

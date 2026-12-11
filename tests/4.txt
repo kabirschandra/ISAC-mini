@@ -1,0 +1,4 @@
+DEC A = 10
+DEC B = 20
+DEC C = A + 5 + B - 3
+DEC D = C * 2 + A

@@ -1,0 +1,4 @@
+DEC X = 10
+DEC Y = X + 5
+DEC Z = X + Y
+DEC W = Z * Y

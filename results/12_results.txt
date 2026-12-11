@@ -1,0 +1,87 @@
+imm R0 C0
+imm R1 C10
+add R0 R0 R1
+sav A0 R0
+imm R0 C0
+imm R1 C20
+add R0 R0 R1
+sav A4 R0
+imm R0 C0
+imm R1 C30
+add R0 R0 R1
+sav A8 R0
+imm R0 C0
+imm R1 C40
+add R0 R0 R1
+sav A12 R0
+imm R0 C0
+imm R1 C50
+add R0 R0 R1
+sav A16 R0
+imm R0 C0
+imm R1 C60
+add R0 R0 R1
+sav A20 R0
+imm R0 C0
+imm R1 C70
+add R0 R0 R1
+sav A24 R0
+imm R0 C0
+imm R1 C80
+add R0 R0 R1
+sav A28 R0
+imm R0 C0
+ldr R1 A0
+add R0 R0 R1
+ldr R2 A4
+add R0 R0 R2
+ldr R3 A8
+add R0 R0 R3
+ldr R4 A12
+add R0 R0 R4
+ldr R5 A16
+add R0 R0 R5
+sav A0 R1
+ldr R1 A20
+add R0 R0 R1
+sav A20 R1
+ldr R1 A24
+add R0 R0 R1
+sav A24 R1
+ldr R1 A28
+add R0 R0 R1
+sav A32 R0
+imm R0 C0
+sav A28 R1
+imm R1 C360
+add R0 R0 R1
+ldr R1 A32
+sav A36 R0
+sav A32 R1
+sav A4 R2
+sav A8 R3
+sav A12 R4
+sav A16 R5
+eqa R1 R0 if_0
+imm R0 C0
+ldr R1 A32
+add R0 R0 R1
+sav A32 R1
+imm R1 C2
+mul R0 R0 R1
+sav A40 R0
+goto _FINISH
+label if_0
+imm R0 C0
+imm R1 C1
+add R0 R0 R1
+sav A44 R0
+label _FINISH
+imm R0 C0
+ldr R1 A0
+add R0 R0 R1
+ldr R2 A28
+add R0 R0 R2
+sav A52 R0
+sav A0 R1
+sav A28 R2

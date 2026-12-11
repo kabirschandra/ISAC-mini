@@ -1,0 +1,11 @@
+DEC A = 1
+DEC B = 2
+DEC C = 3
+DEC D = 4
+DEC E = 5
+DEC F = 6
+DEC G = 7
+DEC H = 8
+DEC I = 9
+DEC J = 10
+DEC K = A + B + C + D + E + F + G + H + I + J
