@@ -5,12 +5,13 @@
 int main(void) {
 
 
-    std::string str = "10 +  +    +";    
+    std::string str = "DEC x = 10";
+
+
+
     tokeniser::Tokeniser t(str);
     auto v = t.get_tokens();
-    for(auto &i : v) {
-        i.disp();
-    }
+    parser::Parser::parse(v);
 
     return 0;
 }

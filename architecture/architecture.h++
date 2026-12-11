@@ -10,37 +10,46 @@ namespace architecture {
     namespace instruction_generator {
 
         //IMM
-        const std::string imm(size_t registerID, int immediate) {
-            return "imm R" + std::to_string(registerID) + " R" + std::to_string(immediate);
+        const std::string imm(const size_t registerID, const std::string immediate) {
+            return "imm R" + std::to_string(registerID) + " R" + immediate;
         }
         //MOV
-        const std::string mov(size_t rDest, size_t rSrc) {
-            return "mov R" + std::to_string(rDest) + " R" + std::to_string(rSrc);
+        const std::string mov(const size_t rDest, const size_t addr) {
+            return "mov R" + std::to_string(rDest) + " R" + std::to_string(addr);
         }
         //ADD
-        const std::string add(size_t rDest, size_t rSrc1, size_t rSrc2) {
+        const std::string add(const size_t rDest, const size_t rSrc1, const size_t rSrc2) {
             return "add R" + std::to_string(rDest) + " R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2);
         }
         //SUB
-        const std::string sub(size_t rDest, size_t rSrc1, size_t rSrc2) {
+        const std::string sub(const size_t rDest, const size_t rSrc1, const size_t rSrc2) {
             return "sub R" + std::to_string(rDest) + " R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2);
         }
         //MUL
-        const std::string mul(size_t rDest, size_t rSrc1, size_t rSrc2) {
+        const std::string mul(const size_t rDest, const size_t rSrc1, const size_t rSrc2) {
             return "mul R" + std::to_string(rDest) + " R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2);
         }
         //DIV
-        const std::string div(size_t rDest, size_t rSrc1, size_t rSrc2) {
+        const std::string div(const size_t rDest, const size_t rSrc1, const size_t rSrc2) {
             return "div R" + std::to_string(rDest) + " R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2);
         }
         //Equal to
-        const std::string equal_to(size_t rSrc1, size_t rSrc2, std::string &label) {
+        const std::string equal_to(const size_t rSrc1, const size_t rSrc2, std::string &label) {
             return "eqa R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2) + " " + label;
         }
         //Greater than
-        const std::string greater_than(size_t rSrc1, size_t rSrc2, std::string &label) {
+        const std::string greater_than(const size_t rSrc1, const size_t rSrc2, std::string &label) {
             return "gtr R" + std::to_string(rSrc1) + " R" + std::to_string(rSrc2) + " " + label;
         }
+        //Label
+        const std::string label(const std::string &labelName) {
+            return "label " + labelName;
+        }
+        //Goto
+        const std::string go_to(const std::string &labelName) {
+            return "goto " + labelName;
+        }
+
     } 
 };
 

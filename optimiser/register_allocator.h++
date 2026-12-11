@@ -16,43 +16,50 @@
 namespace register_allocator {
 
 
+    std::vector<std::string> regs(architecture::N_REGISTERS);
+
     class RegisterAllocator {
         private:
 
-        std::vector<std::string> regs;
 
 
         public:
 
-        RegisterAllocator(void) {
+        static size_t load(const std::string &variable) {
 
-            if(architecture::N_REGISTERS == 2) {
-                throw std::invalid_argument("Architecture must have at least two registers available");
+            if(register_allocator::RegisterAllocator::in_register(variable)) {
+                return register_allocator::RegisterAllocator::get_register_index(variable);
             }
+            size_t regI = 0;
 
-            this->regs.resize(architecture::N_REGISTERS);
-            std::fill(this->regs.begin(), this->regs.end(), "");
-        }
+            bool looped = false;
+            for(size_t i = 0; i < regs.size(); i++) {
+                std::string &str = regs[i];
 
-        void load(std::string &variable) {
-
-            for(std::string &str : this->regs) {
                 if(str == "") {
+                    looped = true;
                     str = variable;
-                    return;
+                    regI = i;
                 }
             }
+            
+            if(!looped) {
+                regs.front() = variable;
+                regI = 0;
+            }
+           
+            size_t addr = symboltable::SymbolTable::get_address(variable); 
+            std::string instruction = architecture::instruction_generator::mov(regI, addr);
 
-            //Replace with LRU algorithm
-            this->regs.front() = variable;
+            std::cout << instruction;
 
-            return;
+            return 0;
         }
 
-        bool in_register(std::string &variable) {
+        static bool in_register(const std::string &variable) {
 
-            auto it = std::find(this->regs.begin(), this->regs.end(), variable);
-            if(it != this->regs.end()) {
+            auto it = std::find(regs.begin(), regs.end(), variable);
+            if(it != regs.end()) {
                 return true;
 
             } else {
@@ -62,11 +69,11 @@ namespace register_allocator {
             return false;
         }
 
-        size_t get_register_index(std::string &variable) {
+        static size_t get_register_index(const std::string &variable) {
 
-            auto it = std::find(this->regs.begin(), this->regs.end(), variable);
-            if(it != this->regs.end()) {
-                return std::distance(this->regs.begin(), it);
+            auto it = std::find(regs.begin(), regs.end(), variable);
+            if(it != regs.end()) {
+                return std::distance(regs.begin(), it);
 
             } else {
                 return SIZE_MAX;
@@ -77,9 +84,9 @@ namespace register_allocator {
         void disp(void) {
 
             std::cout << "Register states:\n";
-            for(size_t i = 0; i < this->regs.size(); i++) {
+            for(size_t i = 0; i < regs.size(); i++) {
                 
-                std::string &currentStr = this->regs[i];
+                std::string &currentStr = regs[i];
                 std::cout << "\t R" << i << ": " << currentStr << "\n";
             }
 

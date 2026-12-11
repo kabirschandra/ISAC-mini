@@ -24,10 +24,6 @@ namespace token {
         sDivide,
         sGreaterThan,
         sEqualTo,
-        sBraceOpen,
-        sBraceClose,
-        sCurlyBraceOpen,
-        sCurlyBraceClose,
         sEquals,
 
         // Literals
@@ -58,10 +54,6 @@ namespace token {
         "/",
         ">=",
         "==",
-        "(",
-        ")",
-        "{",
-        "}",
         "=",
 
         // Literals
